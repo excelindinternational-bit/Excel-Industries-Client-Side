@@ -9,7 +9,7 @@ import {
 import QuoteManagement from "../../components/admin/QuoteManagement";
 
 const DashBoard = () => {
-  let [activeSection, setActiveSection] = useState('category-manage');
+  let [activeSection, setActiveSection] = useState('product-add');
 
   const renderSection = () =>  {
     switch (activeSection) {

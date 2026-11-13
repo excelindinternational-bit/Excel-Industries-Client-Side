@@ -1,6 +1,6 @@
 import { RiArrowLeftLine, RiArrowLeftSLine, RiArrowRightLine, RiArrowRightSLine } from "@remixicon/react";
 import React from "react";
-let images = ["/slider-1.jpeg", "/slider-2.jpeg", "/slider-3.jpg"];
+let images = ["/slider-1.jpeg", "/slider-2.jpeg", "/slider-3.jpeg","/slider-4.jpeg"];
 
 function ImageSlider() {
   const [index, setIndex] = React.useState(0);
