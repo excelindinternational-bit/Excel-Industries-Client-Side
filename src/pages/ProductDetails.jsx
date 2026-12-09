@@ -9,10 +9,10 @@ function ProductDetails() {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [productQuantity, setproductQuantity] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
-
     async function fetchProductDetails() {
       setLoading(true);
       setError("");
@@ -38,8 +38,59 @@ function ProductDetails() {
     }
 
     fetchProductDetails();
+    CheckProductsInQuote();
     return () => controller.abort();
   }, [productId]);
+
+  function CheckProductsInQuote() {
+    let productItems = JSON.parse(
+      localStorage.getItem("Product Details") || [],
+    );
+    console.log(productItems);
+
+    let isItemExist = productItems.find((item) => item.productId == productId);
+    if (isItemExist) return setproductQuantity(isItemExist.quantity);
+  }
+
+  function updateQunatity(e) {
+    let productItems = JSON.parse(
+      localStorage.getItem("Product Details") || "[]",
+    );
+    console.log(productQuantity);
+    if (e == "-")
+      setproductQuantity((prev) => {
+        if (prev == 1)
+          return productItems.filter((e) => e.productId != productId);
+        else return prev - 1;
+      });
+    if (e == "+") setproductQuantity((prev) => prev + 1);
+    let ProductDetails = {
+      productId,
+      quantity: productQuantity,
+    };
+    localStorage.setItem("Product Details", JSON.stringify([{ProductDetails}]));
+  }
+
+  function addToQuote() {
+    let productItems = JSON.parse(
+      localStorage.getItem("Product Details") || "[]",
+    );
+
+    let isItemExist = productItems.find((item) => item.productId == productId);
+    if (isItemExist) return setproductQuantity(isItemExist.quantity);
+
+    let theNxtQty = 1;
+    setproductQuantity(theNxtQty);
+    localStorage.setItem(
+      "Product Details",
+      JSON.stringify([
+        {
+          productId: productId,
+          quantity: theNxtQty,
+        },
+      ]),
+    );
+  }
 
   if (loading) {
     return (
@@ -109,7 +160,9 @@ function ProductDetails() {
             <dl className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200">
               {product.model_no && (
                 <div className="flex flex-wrap justify-between gap-2 py-4">
-                  <dt className="font-semibold text-neutral-600">Model number</dt>
+                  <dt className="font-semibold text-neutral-600">
+                    Model number
+                  </dt>
                   <dd className="text-neutral-900">{product.model_no}</dd>
                 </div>
               )}
@@ -148,6 +201,32 @@ function ProductDetails() {
                 </p>
               )}
             </section>
+            {productQuantity == 0 ? (
+              <div className="form w-full mt-6 flex">
+                <button
+                  onClick={() => addToQuote()}
+                  className="bg-brand cursor-pointer hover:bg-red-700 w-40 h-10 py-2 rounded text-white font-semibold px-3"
+                >
+                  <span>Add To Quote</span>
+                </button>
+              </div>
+            ) : (
+              <div className="w-full mt-6 flex">
+                <button
+                  onClick={() => updateQunatity("-")}
+                  className="bg-brand cursor-pointer hover:bg-red-700 w-8 h-10 py-2 rounded text-white font-semibold px-3"
+                >
+                  -
+                </button>
+                <span className="w-5 text-center py-2">{productQuantity}</span>
+                <button
+                  onClick={() => updateQunatity("+")}
+                  className="bg-brand cursor-pointer hover:bg-red-700 w-8 h-10 py-2 rounded text-white font-semibold px-3"
+                >
+                  +
+                </button>
+              </div>
+            )}
           </div>
         </article>
       </div>
