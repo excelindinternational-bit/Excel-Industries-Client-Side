@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 .top-section {
-  background-image: url("tophead.jpg");
+  background-image: url("/tophead.jpg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
