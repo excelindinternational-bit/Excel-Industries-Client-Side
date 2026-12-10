@@ -44,7 +44,7 @@ function ProductDetails() {
 
   function CheckProductsInQuote() {
     let productItems = JSON.parse(
-      localStorage.getItem("Product Details") || [],
+      localStorage.getItem("Product Details") || "[]",
     );
     console.log(productItems);
 
