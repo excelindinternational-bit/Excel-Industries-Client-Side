@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
+import { readQuoteCartItems, saveQuoteCartItems } from "../utils/quoteCart.js";
 
 function ProductDetails() {
   const { productId } = useParams();
@@ -38,58 +39,49 @@ function ProductDetails() {
     }
 
     fetchProductDetails();
-    CheckProductsInQuote();
+    try {
+      const cartItem = readQuoteCartItems().find(
+        (item) => item.productId === productId,
+      );
+      setproductQuantity(cartItem?.quantity ?? 0);
+    } catch (requestError) {
+      console.error("Failed to load saved quote items", requestError);
+      setError("Saved quote items could not be loaded.");
+    }
     return () => controller.abort();
   }, [productId]);
 
-  function CheckProductsInQuote() {
-    let productItems = JSON.parse(
-      localStorage.getItem("Product Details") || "[]",
-    );
-    console.log(productItems);
+  function updateQuantity(change) {
+    const productItems = readQuoteCartItems();
+    const currentItem = productItems.find((item) => item.productId === productId);
+    if (!currentItem) {
+      setproductQuantity(0);
+      return;
+    }
 
-    let isItemExist = productItems.find((item) => item.productId == productId);
-    if (isItemExist) return setproductQuantity(isItemExist.quantity);
-  }
-
-  function updateQunatity(e) {
-    let productItems = JSON.parse(
-      localStorage.getItem("Product Details") || "[]",
-    );
-    console.log(productQuantity);
-    if (e == "-")
-      setproductQuantity((prev) => {
-        if (prev == 1)
-          return productItems.filter((e) => e.productId != productId);
-        else return prev - 1;
-      });
-    if (e == "+") setproductQuantity((prev) => prev + 1);
-    let ProductDetails = {
-      productId,
-      quantity: productQuantity,
-    };
-    localStorage.setItem("Product Details", JSON.stringify([{ProductDetails}]));
+    const nextQuantity = currentItem.quantity + change;
+    const updatedItems =
+      nextQuantity < 1
+        ? productItems.filter((item) => item.productId !== productId)
+        : productItems.map((item) =>
+            item.productId === productId
+              ? { ...item, quantity: nextQuantity }
+              : item,
+          );
+    saveQuoteCartItems(updatedItems);
+    setproductQuantity(Math.max(0, nextQuantity));
   }
 
   function addToQuote() {
-    let productItems = JSON.parse(
-      localStorage.getItem("Product Details") || "[]",
-    );
+    const productItems = readQuoteCartItems();
+    const existingItem = productItems.find((item) => item.productId === productId);
+    if (existingItem) {
+      setproductQuantity(existingItem.quantity);
+      return;
+    }
 
-    let isItemExist = productItems.find((item) => item.productId == productId);
-    if (isItemExist) return setproductQuantity(isItemExist.quantity);
-
-    let theNxtQty = 1;
-    setproductQuantity(theNxtQty);
-    localStorage.setItem(
-      "Product Details",
-      JSON.stringify([
-        {
-          productId: productId,
-          quantity: theNxtQty,
-        },
-      ]),
-    );
+    saveQuoteCartItems([...productItems, { productId, quantity: 1 }]);
+    setproductQuantity(1);
   }
 
   if (loading) {
@@ -213,14 +205,14 @@ function ProductDetails() {
             ) : (
               <div className="w-full mt-6 flex">
                 <button
-                  onClick={() => updateQunatity("-")}
+                  onClick={() => updateQuantity(-1)}
                   className="bg-brand cursor-pointer hover:bg-red-700 w-8 h-10 py-2 rounded text-white font-semibold px-3"
                 >
                   -
                 </button>
                 <span className="w-5 text-center py-2">{productQuantity}</span>
                 <button
-                  onClick={() => updateQunatity("+")}
+                  onClick={() => updateQuantity(1)}
                   className="bg-brand cursor-pointer hover:bg-red-700 w-8 h-10 py-2 rounded text-white font-semibold px-3"
                 >
                   +

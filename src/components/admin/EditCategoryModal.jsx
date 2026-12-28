@@ -18,10 +18,14 @@ try {
   if(Image )form.append("image",image);
 
   let res = await axios.patch(`${import.meta.env.VITE_SERVER_URI}/category/edit/${editable._id}`,form);
+  console.log(res);
+  
   setSuccess(res.data.message)
  
 } catch (error) {
-  setError(res.response.data.message)
+  console.log(error);
+  
+  setError(error.response.data.message)
 }
 }
   return (

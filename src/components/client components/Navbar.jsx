@@ -1,11 +1,24 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const toUrlSlug = (slug = "") => slug.replace(/'/g, "");
 const categoryPath = (slug) => `/${toUrlSlug(slug)}`;
 const subcategoryPath = (categorySlug, subcategorySlug) =>
   `${categoryPath(categorySlug)}/${toUrlSlug(subcategorySlug)}`;
+
+function CartLink() {
+  return (
+    <Link
+      to="/cart"
+      aria-label="View cart"
+      className="inline-flex shrink-0 items-center gap-2 font-['Open_sans'] text-black hover:text-red-600"
+    >
+      <i className="ri-shopping-cart-line text-2xl" aria-hidden="true" />
+      <span>Cart</span>
+    </Link>
+  );
+}
 
 function useCategories() {
   const [categories, setCategories] = useState([]);
@@ -57,7 +70,7 @@ function Mobile() {
   const [selectedCategoryId, setSelectedCategoryId] = useState(null);
 
   return (
-    <div className="relative ml-auto">
+    <div className="relative">
       <button
         type="button"
         aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -74,7 +87,7 @@ function Mobile() {
       {menuOpen && (
         <nav
           aria-label="Main navigation"
-          className="absolute right-0 top-full z-50 max-h-[calc(100vh-6rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto border border-neutral-200 bg-white p-3 text-left shadow-lg"
+          className="absolute right-0 top-full z-50 max-h-[calc(100vh-6rem)] w-[min(18rem,calc(100vw-2rem))] overflow-y-auto border border-neutral-200 bg-white p-3 text-left shadow-lg"
         >
           <ul className="space-y-1">
             <li>
@@ -186,8 +199,8 @@ function Desktop() {
     isActive ? "font-semibold text-red-600" : "text-black hover:text-red-600";
 
   return (
-    <nav aria-label="Main navigation" className="flex w-full items-center justify-center">
-      <ul className='flex items-center gap-5 text-sm font-["Open_sans"]'>
+    <nav aria-label="Main navigation" className="flex min-w-0 flex-1 items-center justify-between">
+      <ul className='flex items-center gap-5  font-["Open_sans"]'>
         <li><NavLink className={linkClass} to="/">Home</NavLink></li>
         <li><NavLink className={linkClass} to="/about-us">About Us</NavLink></li>
         <li
@@ -215,7 +228,7 @@ function Desktop() {
           {productsOpen && (
             <div
               id="products-menu"
-              className="absolute left-0 top-full z-50 grid w-[min(38rem,calc(100vw-2rem))] grid-cols-[minmax(11rem,0.8fr)_1.2fr] border border-neutral-200 bg-white text-black shadow-lg"
+              className="absolute left-1/2 top-full z-50 grid max-h-[min(70vh,32rem)] w-[min(30rem,calc(100vw-2rem))] -translate-x-1/2 grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] overflow-y-auto border border-neutral-200 bg-white text-black shadow-lg"
             >
               <ul aria-label="Product categories" className="border-r border-neutral-200 p-2">
                 {loading || error ? (
@@ -275,8 +288,9 @@ function Desktop() {
         </li>
         <li><NavLink className={linkClass} to="/contact-us">Contact Us</NavLink></li>
       </ul>
+      <CartLink />
     </nav>
   );
 }
 
-export { Mobile, Desktop };
+export { Mobile, Desktop, CartLink };

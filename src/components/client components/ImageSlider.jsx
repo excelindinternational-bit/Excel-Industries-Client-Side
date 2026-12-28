@@ -1,6 +1,6 @@
 import { RiArrowLeftLine, RiArrowLeftSLine, RiArrowRightLine, RiArrowRightSLine } from "@remixicon/react";
 import React from "react";
-let images = ["/slider-1.jpeg", "/slider-2.jpeg", "/slider-3.jpeg","/slider-4.jpeg"];
+let images = ["/slider-1.jpeg", "/slider-2.jpeg"];
 
 function ImageSlider() {
   const [index, setIndex] = React.useState(0);
@@ -14,7 +14,7 @@ function ImageSlider() {
   }, []);
 
   return (
-    <div className="w-full h-[40vw] max-sm:h-[70vw]  overflow-hidden relative">
+    <div className="w-full h-[35vw] max-sm:h-[70vw]  overflow-hidden relative">
       <div
         className="flex h-full transition-transform duration-700 ease-in-out"
         style={{ transform: `translateX(-${index * 100}%)` }}

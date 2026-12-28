@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import ScreenWidth from "../../hooks/ScreenWidth";
-import { Desktop, Mobile } from "./Navbar";
+import { CartLink, Desktop, Mobile } from "./Navbar";
 import logo from "../../assets/IMG_0760-removebg-preview.png";
 
 function Header() {
@@ -47,15 +47,22 @@ function Header() {
         </div>
       </div>
       {/* Header Started  */}
-      <div className="header-section sticky z-10 top-0 flex w-full h-fit py-3  bg-white shadow-md ">
-        <div className="w-[85%] flex mx-auto ">
+      <div className="header-section sticky z-10 top-0 flex w-full h-fit py-4  bg-white shadow-md ">
+        <div className="w-[85%] flex mx-auto items-center">
           <div className="logo">
             <Link to="/">
               {" "}
               <img src={logo} className="w-[25%] max-sm:w-[50%]" alt="" />
             </Link>
           </div>
-          {isDesktop ? <Desktop /> : <Mobile />}
+          {isDesktop ? (
+            <Desktop />
+          ) : (
+            <div className="ml-auto flex items-center gap-4">
+              <Mobile />
+              <CartLink />
+            </div>
+          )}
         </div>
       </div>
     </>

@@ -6,6 +6,7 @@ import Login from "../pages/adminPage/Login.jsx";
 import AdminPageLayout from "../layout/AdminPageLayout.jsx";
 import DashBoard from "../pages/adminPage/DashBoard.jsx";
 import ProductDetails from "../pages/ProductDetails.jsx";
+import Cart from "../pages/Cart.jsx";
 import CategoryPage from "../pages/CategoryPage.jsx";
 import About from "../pages/About.jsx";
 import Contact from "../pages/Contact.jsx";
@@ -23,6 +24,10 @@ let router = createBrowserRouter([
       {
         path: "/product/:productId",
         element: <ProductDetails />,
+      },
+      {
+        path: "/cart",
+        element: <Cart />,
       },
       {
         path: "/:category",
