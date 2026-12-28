@@ -3,30 +3,30 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 const AdminProtectedRoute = () => {
-  const [loading, setLoading] = useState(false);
-  const [authorized, setAuthorized] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [authorized, setAuthorized] = useState(false);
 
-  // useEffect(() => {
-  //   async function checkAdmin() {
-  //     try {
-  //       const res = await axios.get(
-  //         `${import.meta.env.VITE_SERVER_URI}/admin/me`,
-  //         { withCredentials: true }
-  //       );
+  useEffect(() => {
+    async function checkAdmin() {
+      try {
+        const res = await axios.get(
+          `${import.meta.env.VITE_SERVER_URI}/admin/me`,
+          { withCredentials: true }
+        );
         
-  //       if (res.data.success) {
-  //         setAuthorized(true);
+        if (res.data.success) {
+          setAuthorized(true);
           
-  //       }
-  //     } catch(err) {
-  //       setAuthorized(false);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   }
+        }
+      } catch(err) {
+        setAuthorized(false);
+      } finally {
+        setLoading(false);
+      }
+    }
 
-  //   checkAdmin();
-  // }, [authorized]);
+    checkAdmin();
+  }, []);
 
   if (loading) return null; // or loader
 
