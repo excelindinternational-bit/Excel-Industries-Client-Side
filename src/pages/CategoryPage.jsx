@@ -268,14 +268,14 @@ const CategoryPage = () => {
                           </Link>
 
                           <div className="flex flex-1 flex-col border-t border-neutral-100 p-2">
-                            <h3 className="mt-1 line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-neutral-800">
-                              {product.name}
-                            </h3>
                             {product.model_no && (
-                              <span className="text-xs text-brand font-semibold">
+                              <span className=" text-brand font-semibold">
                                 {product.model_no}
                               </span>
                             )}
+                            <h3 className="mt-1 line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-neutral-800">
+                              {product.name}
+                            </h3>
 
                             <Link
                               to={`/product/${product._id}`}
