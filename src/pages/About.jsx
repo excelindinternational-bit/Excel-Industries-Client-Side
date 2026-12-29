@@ -115,7 +115,7 @@ function About() {
           <div className="relative">
             <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl shadow-neutral-900/10 sm:p-3">
               <img
-                src="/Gemini_Generated_Image_6bbd34f2b36ee258.webp"
+                src="/Gemini_Generated_Image_6bbd34f2b36ee258.jpg"
                 alt="Hospital bed and healthcare equipment from Excel Industries"
                 className="aspect-16/7 w-full rounded-xl object-cover"
               />
