@@ -26,22 +26,22 @@ function Header() {
               href="https://www.instagram.com/excel_industriess?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
               target="__blank"
             >
-              <i className="ri-instagram-line text-2xl"></i>
+              <i className="ri-instagram-line text-pink-600 text-2xl"></i>
             </a>
             <a href="https://www.facebook.com/excelind.patna" target="__blank">
-              <i className="ri-facebook-box-line text-2xl"></i>
+              <i className="ri-facebook-box-line text-sky-400 text-2xl"></i>
             </a>
             <a
               href="https://www.youtube.com/@excelindustries851"
               target="__blank"
             >
-              <i className="ri-youtube-line text-2xl"></i>
+              <i className="ri-youtube-line text-red-600 text-2xl"></i>
             </a>
             <a
               href="https://whatsapp.com/channel/0029VbCWWkjLNSZvmBcu1a46"
               target="__blank"
             >
-              <i className="ri-whatsapp-line text-2xl"></i>
+              <i className="ri-whatsapp-line text-green-400 text-2xl"></i>
             </a>
           </div>
         </div>

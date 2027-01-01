@@ -3,7 +3,7 @@ import logo from "../../assets/IMG_0760-removebg-preview.png";
 
 function Footer() {
   return (
-    <footer className="w-full border-t-4 border-brand bg-[#222222] text-white shadow ">
+    <footer className="w-full border-t-4 border-brand bg-[#e4e4e4]  shadow ">
       <div className="mx-auto grid w-[85%] gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         <div className="sm:col-span-2 lg:col-span-1">
           <Link to="/" aria-label="Excel Industries home" className="inline-block">
@@ -23,7 +23,7 @@ function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="Excel Industries on Instagram"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-xl transition hover:border-brand hover:bg-brand"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-xl transition hover:border-pink-600 hover:bg-pink-600"
             >
               <i className="ri-instagram-line" aria-hidden="true" />
             </a>
@@ -32,7 +32,7 @@ function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="Excel Industries on Facebook"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-xl transition hover:border-brand hover:bg-brand"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-xl transition hover:border-sky-500 hover:bg-sky-500"
             >
               <i className="ri-facebook-box-line" aria-hidden="true" />
             </a>
@@ -41,7 +41,7 @@ function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="Excel Industries on YouTube"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-xl transition hover:border-brand hover:bg-brand"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-xl transition hover:border-red-500 hover:bg-red-500"
             >
               <i className="ri-youtube-line" aria-hidden="true" />
             </a>
@@ -50,7 +50,7 @@ function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="Excel Industries on WhatsApp"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-xl transition hover:border-brand hover:bg-brand"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-xl transition hover:border-green-500 hover:bg-green-500"
             >
               <i className="ri-whatsapp-line" aria-hidden="true" />
             </a>
